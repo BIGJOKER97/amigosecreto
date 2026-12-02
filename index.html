@@ -1,1 +1,96 @@
-<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Amigo Secreto</title><style>body{margin:0;min-height:100vh;background:#0f3b2c;color:#fff;font:18px system-ui;text-align:center;padding:40px 16px}.c{background:#fbf6ea;color:#1d2a24;border-radius:14px;padding:30px;max-width:380px;margin:20px auto}b{display:block;font-size:44px;color:#c8202f;margin-top:6px}input,button{font:20px system-ui;padding:12px;border-radius:10px;border:0;margin:4px}button{background:#e9b949}</style><h1>&#127873; Amigo Secreto</h1><div class=c><span id=h>Seu envelope est&aacute; lacrado</span><b id=w>?</b></div><form id=f><input id=k maxlength=6 placeholder=c&oacute;digo><button>Abrir</button></form><p id=m></p><script>{const D={"4daee6445db6a882":"adf4c02c3aa94bc08931da","71ca804229247357":"72ddaf745abe6cf137d723e10c01","eefbe24972dcfa2e":"5b48d4b9c70b23846af079","de115d8a975269fd":"6584adfb0b8d27155e","61de48e259bca207":"5c535274c92c6389","9c977ab8f2dc1822":"29f6917bb8571900","c3e32d2a17c52942":"156ceb827ead12df3e8042","c8fd9318e97cb2b9":"5abaac9eb9a9371e9b9101157b2d","1fc1d664f8dc872d":"5e0acdffdc93d18bafd48f"},E=new TextEncoder,$=i=>document.getElementById(i),H=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",E.encode(s)));async function o(c){c=c.trim().toLowerCase();const x=[...await H("id:"+c)].map(v=>v.toString(16).padStart(2,"0")).join("").slice(0,16),e=D[x];if(!e){$("m").textContent="C\u00f3digo n\u00e3o encontrado";return}const k=await H(c),[g,t]=new TextDecoder().decode(new Uint8Array(e.match(/../g).map((h,i)=>parseInt(h,16)^k[i]))).split("|");$("h").textContent=g+", voc\u00ea tirou:";$("w").textContent=t;$("f").style.display="none";$("m").textContent="Guarde segredo!"}$("f").onsubmit=v=>{v.preventDefault();o($("k").value)};const a=location.hash.slice(1);if(a){$("k").value=a;o(a)}}</script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Secreto da Turma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festivo, íntimo, um segredo entre amigos
+   IDEA: um envelope de cartão de Natal lacrado com cera
+   PICTURE: envelope grande que abre e revela o cartão com o nome
+   COLOUR and TYPE: verde-pinheiro profundo, vermelho do lacre, papel creme; Fraunces + Nunito Sans
+   LAYOUT: coluna única centrada, envelope em cima, código embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#0f3b2c,#0a2219);--paper:light-dark(#fbf6ea,#f3ecdc);--ink:#1d2a24;--seal:#c8202f;--gold:#e9b949;--soft:light-dark(#cfe3d6,#a9c4b3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.06) 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,rgba(255,255,255,.05) 0 2px,transparent 3px);background-size:90px 90px,130px 130px}
+main{max-width:520px;margin:0 auto;padding:clamp(28px,6vw,56px) 18px 48px;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
+h1{font:800 clamp(32px,8vw,46px)/1.05 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
+.sub{margin:-12px 0 0;color:var(--soft);max-width:34ch}
+.env{position:relative;width:min(100%,400px);aspect-ratio:4/3;perspective:900px}
+.back{position:absolute;inset:0;background:#e6dcc4;border-radius:10px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.card{position:absolute;left:7%;right:7%;top:10%;bottom:8%;background:var(--paper);color:var(--ink);border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .35s;z-index:1}
+.card small{font-size:14px;color:#5b6b62}
+.card b{font:800 clamp(34px,10vw,52px)/1.05 Fraunces,Georgia,serif;color:var(--seal);overflow-wrap:anywhere}
+.front{position:absolute;inset:0;z-index:2;pointer-events:none}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:top;transition:transform .6s ease;z-index:3}
+.seal{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e5404c,var(--seal) 60%,#8d1420);box-shadow:0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center;color:#ffd9dc;font:800 22px Fraunces,serif;z-index:4;transition:opacity .3s}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .seal{opacity:0}
+.open .card{transform:translateY(-46%)}
+form{width:min(100%,400px);display:flex;flex-direction:column;gap:10px;margin-top:8px}
+label{font-weight:700;text-align:left}
+.row{display:flex;gap:8px}
+input{flex:1;font:700 20px/1 "Nunito Sans",sans-serif;letter-spacing:.12em;text-transform:lowercase;padding:12px 14px;border-radius:10px;border:2px solid transparent;background:#fff;color:var(--ink);min-height:48px}
+input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{font:700 16px "Nunito Sans",sans-serif;border:0;border-radius:10px;padding:0 20px;min-height:48px;background:var(--gold);color:#2a1d00;cursor:pointer}
+.msg{min-height:1.5em;color:#ffc2c7;margin:0}
+.hint{font-size:14px;color:var(--soft);margin:0}
+.done form{display:none}
+@media(prefers-reduced-motion:reduce){.card,.flap,.seal{transition:none}}
+</style>
+</head>
+<body>
+<main id="app">
+ <h1>Amigo Secreto</h1>
+ <p class="sub">Seu envelope está lacrado. Só o seu código abre — e ele só mostra quem <em>você</em> tirou.</p>
+ <div class="env" id="env" aria-live="polite">
+  <div class="back"></div>
+  <div class="card"><small id="hi">Você tirou</small><b id="who">?</b></div>
+  <svg class="front" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M0 300 L200 150 L400 300 Z" fill="#efe5cf"/>
+   <path d="M0 0 L0 300 L190 158 Z" fill="#e9dfc7"/>
+   <path d="M400 0 L400 300 L210 158 Z" fill="#e3d8bd"/>
+  </svg>
+  <svg class="flap" viewBox="0 0 400 174" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M0 0 L400 0 L200 174 Z" fill="#f4ebd6"/><path d="M0 0 L200 174 L400 0" fill="none" stroke="#d8cbaa" stroke-width="2"/>
+  </svg>
+  <div class="seal">AS</div>
+ </div>
+ <form id="f" autocomplete="off">
+  <label for="code">Seu código</label>
+  <div class="row"><input id="code" maxlength="6" inputmode="text" placeholder="ex.: k7m2qp"><button type="submit">Abrir</button></div>
+  <p class="msg" id="msg"></p>
+ </form>
+ <p class="hint">Guarde segredo até o dia da troca 🤫</p>
+</main>
+<script>
+{
+const D={"4daee6445db6a882": "adf4c02c3aa94bc08931da", "71ca804229247357": "72ddaf745abe6cf137d723e10c01", "eefbe24972dcfa2e": "5b48d4b9c70b23846af079", "de115d8a975269fd": "6584adfb0b8d27155e", "61de48e259bca207": "5c535274c92c6389", "9c977ab8f2dc1822": "29f6917bb8571900", "c3e32d2a17c52942": "156ceb827ead12df3e8042", "c8fd9318e97cb2b9": "5abaac9eb9a9371e9b9101157b2d", "1fc1d664f8dc872d": "5e0acdffdc93d18bafd48f"};
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function open(c){
+  c=(c||'').trim().toLowerCase();
+  if(!c){$('msg').textContent='Digite o código que você recebeu.';return}
+  const id=hex(await crypto.subtle.digest('SHA-256',enc.encode('id:'+c))).slice(0,16);
+  const e=D[id];
+  if(!e){$('msg').textContent='Código não encontrado. Confira e tente de novo.';return}
+  const key=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(c)));
+  const bytes=e.match(/../g).map((h,i)=>parseInt(h,16)^key[i]);
+  const [g,t]=new TextDecoder().decode(new Uint8Array(bytes)).split('|');
+  $('hi').textContent=g+', você tirou';
+  $('who').textContent=t;
+  $('msg').textContent='';
+  $('app').classList.add('done');$('env').classList.add('open');
+}
+$('f').addEventListener('submit',ev=>{ev.preventDefault();open($('code').value).catch(()=>{$('msg').textContent='Não foi possível abrir neste navegador.'})});
+const h=location.hash.slice(1);
+if(/^[a-z0-9]{6}$/.test(h)){$('code').value=h;open(h).catch(()=>{})}
+}
+</script>
+</body>
+</html>
